@@ -1,0 +1,199 @@
+/* Variables CSS para consistencia */
+:root {
+    --primary-color: #007bff; /* Un azul sutil */
+    --background-color: #f4f4f9; /* Fondo muy claro */
+    --card-background: #ffffff; /* Fondo blanco para la tarjeta */
+    --text-color: #333;
+    --light-gray: #ccc;
+    --border-radius: 10px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos Globales */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Contenedor Principal */
+.container {
+    width: 100%;
+    max-width: 600px; /* Ancho máximo similar al mockup */
+    text-align: center;
+}
+
+.app-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: left; /* Título alineado a la izquierda */
+}
+
+/* Contenedor de la Tarjeta */
+.card-container {
+    background: var(--card-background);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-top: 20px; /* Separación del título */
+}
+
+/* Barra de Progreso */
+.progress-bar-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.progress-bar {
+    flex-grow: 1;
+    height: 10px;
+    background-color: var(--light-gray);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-indicator {
+    height: 100%;
+    width: 25%; /* Ejemplo inicial */
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    transition: width 0.3s ease-in-out;
+}
+
+.progress-counter {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Tarjeta Flashcard - CORRECCIÓN CLAVE */
+.flashcard {
+    position: relative;
+    width: 100%;
+    perspective: 1000px;
+    cursor: pointer;
+    border: 1px solid var(--light-gray); 
+    border-radius: var(--border-radius);
+    /* **CORRECCIÓN:** Altura mínima para evitar el colapso del padre */
+    min-height: 350px; 
+    /* Se quitó overflow: hidden para evitar que el scroll de la cara se recorte */
+}
+
+/* Caras de la Tarjeta */
+.card-face {
+    position: absolute;
+    width: 100%;
+    /* **CORRECCIÓN:** Asegura que la cara cubra toda el área del padre */
+    height: 100%; 
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px; /* Ajuste de padding */
+    text-align: center;
+    transition: transform 0.6s;
+    border-radius: var(--border-radius);
+    background-color: var(--card-background);
+}
+
+.card-front {
+    transform: rotateY(0deg);
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    font-size: 18px; 
+    line-height: 1.5;
+    padding: 40px;
+    /* Permite el scroll vertical dentro de esta cara si es necesario */
+    overflow-y: auto; 
+}
+
+/* Clase para voltear */
+.flipped .card-front {
+    transform: rotateY(-180deg);
+}
+
+.flipped .card-back {
+    transform: rotateY(0deg);
+}
+
+.card-content {
+    /* Permitir que el contenido use todo el espacio vertical disponible */
+    max-height: 100%; 
+}
+
+.card-front .card-content {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Controles de la Tarjeta (Mostrar/Ocultar Respuesta) */
+.card-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px;
+    border-top: 1px solid var(--light-gray);
+    display: flex;
+    justify-content: center;
+    background-color: var(--card-background);
+    border-bottom-left-radius: var(--border-radius);
+    border-bottom-right-radius: var(--border-radius);
+    z-index: 10; /* Asegura que esté por encima de las caras */
+}
+
+.control-text {
+    font-size: 16px;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+/* Navegación */
+.navigation-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.nav-btn:hover:not(:disabled) {
+    opacity: 0.8;
+}
+
+.nav-btn:disabled {
+    color: var(--light-gray);
+    cursor: default;
+    opacity: 0.6;
+}
+
+.flipped .card-back .card-content {
+    font-weight: 400; /* Texto de respuesta normal */
+}
